@@ -105,7 +105,7 @@ public class Config extends AbstractConfig {
 			bubbleFlameLifespan = builder
 					.comment(" The lifespan of a Bubble Flame spell/entity in ticks.",
 							"Ex. 20 ticks * 60 seconds * 5 = 6000 = 5 minutes.")
-					.defineInRange("mageFlameLifespan", 12000, 1200, 72000);
+					.defineInRange("bubbleFlameLifespan", 12000, 1200, 72000);
 
 			glowglobLifespan = builder
 					.comment(" The lifespan of a Glowglob spell/entity in ticks.")

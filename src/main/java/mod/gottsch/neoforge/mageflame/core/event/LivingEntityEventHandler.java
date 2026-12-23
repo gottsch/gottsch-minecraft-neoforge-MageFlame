@@ -90,6 +90,7 @@ public class LivingEntityEventHandler {
 						optionalMob = SpawnUtil.spawnAndRegister((ServerLevel) level, level.random, player, entityData.getEntityType(), Coords.of(player.blockPosition()));
 //						MageFlame.LOGGER.info("called spawnAndRegister...");
 					}
+					restoreLifespan(optionalMob, entityData);
 					// if unsuccessful, re-register the entity
 					if (optionalMob.isEmpty()) {
 //						MageFlame.LOGGER.info("unable to create mob, re-add to playerData");
@@ -102,11 +103,19 @@ public class LivingEntityEventHandler {
 					/*
 					 * same dimension as when registered. spawn at saved position.
 					 */
-					SpawnUtil.spawnAtPos((ServerLevel) level, level.random, (LivingEntity) player, entityData.getEntityType(), entityData.getCoords());
+					Optional<?> optionalMob = SpawnUtil.spawnAtPos((ServerLevel) level, level.random, (LivingEntity) player, entityData.getEntityType(), entityData.getCoords());
+					restoreLifespan(optionalMob, entityData);
 //					MageFlame.LOGGER.info("same dimension, spawnAtPos");
 				}
 			});
 		}
+	}
+
+	/**
+	 * a respawned summon continues with the lifespan it had left, instead of a full one.
+	 */
+	private static void restoreLifespan(Optional<?> optionalMob, SummonedEntityData entityData) {
+		optionalMob.ifPresent(mob -> ((ISummonedEntity) mob).restoreLifespan(entityData.getLifespan()));
 	}
 
 	@SubscribeEvent

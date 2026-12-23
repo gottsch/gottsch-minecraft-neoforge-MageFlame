@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.3] - 2026-12-23
+
+Brings the NeoForge version level with Forge 3.0.3.
+
+### Fixed
+
+- Summons keep the lifespan they had left when you log out and back in, instead of starting over with a full one.
+- Summons keep their owner and remaining lifespan when they are unloaded and loaded again. They used to die a minute later.
+- Ember Hounds now help every time you attack something, instead of only after something has hurt you.
+- Flames fade out gradually during their last minute instead of dropping straight to the lowest light level.
+- Glowglobs fade out during their last minute. They used to stay at full brightness until they disappeared.
+- Bubble Flame has its own `bubbleFlameLifespan` config setting. It was sharing Mage Flame's `mageFlameLifespan`. If you had changed that value, set the new one as well.
+- Ember Hounds expire after `emberHoundLifespan` when `isEmberHoundLifespanInfinite` is turned off. They used to live forever either way.
+- A summon that was out of range when you cast a new one no longer counts toward your summon limit, and is removed when it loads again.
+
 ## [3.0.2] - 2026-12-20
 
 Brings the NeoForge version level with Forge 3.0.2.

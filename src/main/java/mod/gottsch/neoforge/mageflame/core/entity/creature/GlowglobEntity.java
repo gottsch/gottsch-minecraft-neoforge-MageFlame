@@ -18,9 +18,13 @@
 package mod.gottsch.neoforge.mageflame.core.entity.creature;
 
 import mod.gottsch.neoforge.mageflame.core.config.Config;
+import mod.gottsch.neoforge.mageflame.core.setup.DynamicLights;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
@@ -44,12 +48,26 @@ import java.util.EnumSet;
  * @author Mark Gottschling on 1/21/2025
  */
 public class GlowglobEntity extends FlyingMob implements ILifespanEntity {
+    // the lifespan only counts down on the server, so the client is sent the light level
+    private static final EntityDataAccessor<Integer> DATA_LUMINANCE =
+            SynchedEntityData.defineId(GlowglobEntity.class, EntityDataSerializers.INT);
+
     private int lifespan;
 
     public GlowglobEntity(EntityType<? extends FlyingMob> entityType, Level world) {
         super(entityType, world);
         setLifespan(Config.SERVER.glowglobLifespan.get());
         this.moveControl = new GlowglobMoveControl(this);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_LUMINANCE, DynamicLights.GLOWGLOB_LUMINANCE);
+    }
+
+    public int getLuminance() {
+        return this.entityData.get(DATA_LUMINANCE);
     }
 
     @Override
@@ -95,6 +113,8 @@ public class GlowglobEntity extends FlyingMob implements ILifespanEntity {
             if (updateLifespan() < 0) {
                 kill();
             }
+            // only sent to the client when the value changes
+            this.entityData.set(DATA_LUMINANCE, DynamicLights.fade(DynamicLights.GLOWGLOB_LUMINANCE, this.lifespan));
         }
     }
 

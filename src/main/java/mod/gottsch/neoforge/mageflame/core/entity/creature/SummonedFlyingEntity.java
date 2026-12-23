@@ -163,7 +163,8 @@ public abstract class SummonedFlyingEntity extends FlyingMob implements ISummone
      *
      * @param nbt
      */
-    public void readCustomDataFromNbt(CompoundTag nbt) {
+    @Override
+    public void readAdditionalSaveData(CompoundTag nbt) {
         super.readAdditionalSaveData(nbt);
         if (nbt.contains(OWNER)) {
             UUID uuid = nbt.getUUID(OWNER);
@@ -178,7 +179,7 @@ public abstract class SummonedFlyingEntity extends FlyingMob implements ISummone
             setBirthTime(nbt.getLong(BIRTH_TIME));
         }
         if (nbt.contains(LIFESPAN)) {
-            setLifespan(nbt.getInt(LIFESPAN));
+            restoreLifespan(nbt.getInt(LIFESPAN));
         }
     }
 

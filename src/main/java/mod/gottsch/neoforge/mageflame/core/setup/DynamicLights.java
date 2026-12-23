@@ -36,5 +36,20 @@ public class DynamicLights {
     public static final int GLOWGLOB_LUMINANCE = 9;
     public static final int MIN_EMBER_HOUND_LUMINANCE = 6;
 
+    /** the light fades out over the last minute of a lifespan */
+    public static final int FADE_TICKS = 1200;
+
     private DynamicLights() {}
+
+    /**
+     * @param luminance the full light level
+     * @param lifespan the remaining lifespan in ticks
+     * @return the light level at this point of the lifespan, never less than 1
+     */
+    public static int fade(int luminance, int lifespan) {
+        if (lifespan >= FADE_TICKS) {
+            return luminance;
+        }
+        return Math.max(1, Math.round(luminance * lifespan / (float) FADE_TICKS));
+    }
 }

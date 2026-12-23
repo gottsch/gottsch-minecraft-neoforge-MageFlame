@@ -104,6 +104,10 @@ public class SummonedEntityBaseHandler<T extends Mob & ISummonedEntity> {
                     // kill self
                     killAndUnregister(entity);
                     return;
+                } else if (!StateSaverAndLoader.getPlayerState(entity.getOwner()).isRegistered(entity.getUUID())) {
+                    // reloaded with its chunk after it was replaced, or after its owner left without it
+                    kill(entity);
+                    return;
                 }
                 if (bufferTime > 0) bufferTime = 0;
             }
