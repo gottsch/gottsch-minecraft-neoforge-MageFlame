@@ -1,5 +1,5 @@
 {
   "name": "Manual",
-  "description": "",
+  "description": "Ensure to enable Video Settings > Dynamic Lights > Dynamic Entity Lightning",
   "icon": "mageflame:mage_flame_scroll"
 }

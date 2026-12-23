@@ -46,7 +46,7 @@ public class SummonedLightSourceAttackWithOwnerGoal extends TargetGoal {
             return false;
         } else {
             this.attacking = livingEntity.getLastHurtMob();
-            int i = livingEntity.getLastHurtByMobTimestamp();
+            int i = livingEntity.getLastHurtMobTimestamp();
             return i != this.lastAttackTime && this.canAttack(this.attacking, TargetingConditions.DEFAULT) && this.lightSourceEntity.canAttackWithOwner(this.attacking, livingEntity);
         }
     }
@@ -56,7 +56,7 @@ public class SummonedLightSourceAttackWithOwnerGoal extends TargetGoal {
         this.mob.setTarget(this.attacking);
         LivingEntity livingEntity = this.lightSourceEntity.getOwner();
         if (livingEntity != null) {
-            this.lastAttackTime = livingEntity.getLastHurtByMobTimestamp();
+            this.lastAttackTime = livingEntity.getLastHurtMobTimestamp();
         }
         super.start();
     }

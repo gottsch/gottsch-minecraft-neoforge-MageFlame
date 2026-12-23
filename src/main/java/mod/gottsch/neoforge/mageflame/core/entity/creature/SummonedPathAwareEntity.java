@@ -165,7 +165,8 @@ public abstract class SummonedPathAwareEntity extends PathfinderMob implements I
         nbt.putInt(LIFESPAN, getLifespan());
     }
 
-    public void readCustomDataFromNbt(CompoundTag nbt) {
+    @Override
+    public void readAdditionalSaveData(CompoundTag nbt) {
         super.readAdditionalSaveData(nbt);
         if (nbt.contains(OWNER)) {
             UUID uuid = nbt.getUUID(OWNER);
@@ -180,7 +181,7 @@ public abstract class SummonedPathAwareEntity extends PathfinderMob implements I
             setBirthTime(nbt.getLong(BIRTH_TIME));
         }
         if (nbt.contains(LIFESPAN)) {
-            setLifespan(nbt.getInt(LIFESPAN));
+            restoreLifespan(nbt.getInt(LIFESPAN));
         }
     }
 

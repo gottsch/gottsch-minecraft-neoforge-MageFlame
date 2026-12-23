@@ -230,6 +230,8 @@ public class SpawnUtil {
             if (worldEntity != null) {
                 worldEntity.kill();
             }
+            // the entity might not be loaded, in which case kill() didn't unregister it
+            playerData.unregister(summonedEntityDataList.get(0).getId());
             summonedEntityDataList.remove(0);
         }
     }

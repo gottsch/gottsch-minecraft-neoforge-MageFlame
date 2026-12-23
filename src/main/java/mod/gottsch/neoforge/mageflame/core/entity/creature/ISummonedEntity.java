@@ -64,6 +64,18 @@ public interface ISummonedEntity {
     void setLifespan(int lifespan);
 
     /**
+     * Applies a lifespan that was saved earlier. It never exceeds the lifespan this
+     * entity was created with, so a value saved while the lifespan was infinite, or
+     * before the config was lowered, doesn't outlive the current setting.
+     * @param savedLifespan the remaining ticks; ignored if there are none
+     */
+    default void restoreLifespan(int savedLifespan) {
+        if (savedLifespan > 0) {
+            setLifespan(Math.min(savedLifespan, getLifespan()));
+        }
+    }
+
+    /**
      *
      * @return
      */

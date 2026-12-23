@@ -18,7 +18,7 @@ license="LGPL v3"
 modId="mageflame" #mandatory
 
 # The version number of the mod
-version="1.21.1-2.1.0" #mandatory
+version="3.0.3" #mandatory
 
 # A display name for the mod
 displayName="Mage Flame" #mandatory
@@ -92,8 +92,24 @@ side="BOTH"
 modId="gottschcore"
 type="required"
 # This version range declares a minimum of the current minecraft version up to but not including the next major version
-versionRange="[1.21.1-2.3.0, 1.21.1-3.0.0]"
+versionRange="[2.7.0,3.0.0)"
 ordering="BEFORE"
+side="BOTH"
+
+[[dependencies.mageflame]]
+modId="sodiumdynamiclights"
+type="required"
+# All of the light comes from this mod (Dynamic Lights Reforged on CurseForge)
+versionRange="[1.0.9,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.mageflame]]
+modId="treasure2"
+type="optional"
+# Treasure2 finds the loot tables in data/treasure2/loot_table/injects by itself
+versionRange="[5.0.0,6.0.0)"
+ordering="NONE"
 side="BOTH"
 
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares

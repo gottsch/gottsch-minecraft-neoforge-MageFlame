@@ -96,7 +96,10 @@ public class EmberHoundEntity extends SummonedPathAwareEntity {
 
     @Override
     public double updateLifespan() {
-        return getLifespan();
+        if (Config.SERVER.isEmberHoundLifespanInfinite.get()) {
+            return getLifespan();
+        }
+        return super.updateLifespan();
     }
 
     @Override

@@ -65,35 +65,14 @@ public class MageFlame {
 	public void clientSetup(FMLClientSetupEvent event) {
 		// Dynamic Lights
 		registerDynamicLightHandler(Registration.MAGE_FLAME_ENTITY.get(),
-				entity -> {
-					int luminance = DynamicLights.MAGE_FLAME_LUMINANCE;
-					if(entity.getLifespan() <= 1200F) {
-						luminance = (int) ((entity.getLifespan() / 1200) * DynamicLights.MAGE_FLAME_LUMINANCE);
-						if (luminance < 1) luminance = 1;
-					}
-					return luminance;
-				}
+				entity -> DynamicLights.fade(DynamicLights.MAGE_FLAME_LUMINANCE, entity.getLifespan())
 		);
 		registerDynamicLightHandler(Registration.LESSER_REVELATION_ENTITY.get(),
-				entity -> {
-					int luminance = DynamicLights.LESSER_REVELATION_LUMINANCE;
-					if(entity.getLifespan() <= 1200F) {
-						luminance = (int) ((entity.getLifespan() / 1200) * DynamicLights.LESSER_REVELATION_LUMINANCE);
-						if (luminance < 1) luminance = 1;
-					}
-					return luminance;
-				}
+				entity -> DynamicLights.fade(DynamicLights.LESSER_REVELATION_LUMINANCE, entity.getLifespan())
 		);
 
 		registerDynamicLightHandler(Registration.GREATER_REVELATION_ENTITY.get(),
-				entity -> {
-					int luminance = DynamicLights.GREATER_REVELATION_LUMINANCE;
-					if(entity.getLifespan() <= 1200F) {
-						luminance = (int) ((entity.getLifespan() / 1200) * DynamicLights.GREATER_REVELATION_LUMINANCE);
-						if (luminance < 1) luminance = 1;
-					}
-					return luminance;
-				}
+				entity -> DynamicLights.fade(DynamicLights.GREATER_REVELATION_LUMINANCE, entity.getLifespan())
 		);
 
 		registerDynamicLightHandler(Registration.WINGED_TORCH_ENTITY.get(),
@@ -109,25 +88,11 @@ public class MageFlame {
 		);
 
 		registerDynamicLightHandler(Registration.BUBBLE_FLAME_ENTITY.get(),
-				entity -> {
-					int luminance = DynamicLights.BUBBLE_FLAME_LUMINANCE;
-					if(entity.getLifespan() <= 1200F) {
-						luminance = (entity.getLifespan() / 1200) * DynamicLights.BUBBLE_FLAME_LUMINANCE;
-						if (luminance < 1) luminance = 1;
-					}
-					return luminance;
-				}
+				entity -> DynamicLights.fade(DynamicLights.BUBBLE_FLAME_LUMINANCE, entity.getLifespan())
 		);
 
 		registerDynamicLightHandler(Registration.GLOWGLOB_ENTITY.get(),
-				entity -> {
-					int luminance = DynamicLights.GLOWGLOB_LUMINANCE;
-					if(entity.getLifespan() <= 1200F) {
-						luminance = (entity.getLifespan() / 1200) * DynamicLights.GLOWGLOB_LUMINANCE;
-						if (luminance < 1) luminance = 1;
-					}
-					return luminance;
-				}
+				entity -> entity.getLuminance()
 		);
 	}
 }

@@ -1,0 +1,8 @@
+{
+  "replace" : false,
+  "entries" : [
+    "mageflame:add_scrolls",
+    "mageflame:add_scrolls_fishing",
+    "mageflame:add_scrolls_mobs"
+  ]
+}
